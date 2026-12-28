@@ -1,0 +1,227 @@
+[
+ {
+  "name": "Hardy",
+  "names": {
+   "en": "Hardy",
+   "es": "Fuerte"
+  },
+  "plus": null,
+  "minus": null
+ },
+ {
+  "name": "Lonely",
+  "names": {
+   "en": "Lonely",
+   "es": "Huraña"
+  },
+  "plus": "attack",
+  "minus": "defense"
+ },
+ {
+  "name": "Brave",
+  "names": {
+   "en": "Brave",
+   "es": "Audaz"
+  },
+  "plus": "attack",
+  "minus": "speed"
+ },
+ {
+  "name": "Adamant",
+  "names": {
+   "en": "Adamant",
+   "es": "Firme"
+  },
+  "plus": "attack",
+  "minus": "sp_attack"
+ },
+ {
+  "name": "Naughty",
+  "names": {
+   "en": "Naughty",
+   "es": "Pícara"
+  },
+  "plus": "attack",
+  "minus": "sp_defense"
+ },
+ {
+  "name": "Bold",
+  "names": {
+   "en": "Bold",
+   "es": "Osada"
+  },
+  "plus": "defense",
+  "minus": "attack"
+ },
+ {
+  "name": "Docile",
+  "names": {
+   "en": "Docile",
+   "es": "Dócil"
+  },
+  "plus": null,
+  "minus": null
+ },
+ {
+  "name": "Relaxed",
+  "names": {
+   "en": "Relaxed",
+   "es": "Plácida"
+  },
+  "plus": "defense",
+  "minus": "speed"
+ },
+ {
+  "name": "Impish",
+  "names": {
+   "en": "Impish",
+   "es": "Agitada"
+  },
+  "plus": "defense",
+  "minus": "sp_attack"
+ },
+ {
+  "name": "Lax",
+  "names": {
+   "en": "Lax",
+   "es": "Floja"
+  },
+  "plus": "defense",
+  "minus": "sp_defense"
+ },
+ {
+  "name": "Timid",
+  "names": {
+   "en": "Timid",
+   "es": "Miedosa"
+  },
+  "plus": "speed",
+  "minus": "attack"
+ },
+ {
+  "name": "Hasty",
+  "names": {
+   "en": "Hasty",
+   "es": "Activa"
+  },
+  "plus": "speed",
+  "minus": "defense"
+ },
+ {
+  "name": "Serious",
+  "names": {
+   "en": "Serious",
+   "es": "Seria"
+  },
+  "plus": null,
+  "minus": null
+ },
+ {
+  "name": "Jolly",
+  "names": {
+   "en": "Jolly",
+   "es": "Alegre"
+  },
+  "plus": "speed",
+  "minus": "sp_attack"
+ },
+ {
+  "name": "Naive",
+  "names": {
+   "en": "Naive",
+   "es": "Ingenua"
+  },
+  "plus": "speed",
+  "minus": "sp_defense"
+ },
+ {
+  "name": "Modest",
+  "names": {
+   "en": "Modest",
+   "es": "Modesta"
+  },
+  "plus": "sp_attack",
+  "minus": "attack"
+ },
+ {
+  "name": "Mild",
+  "names": {
+   "en": "Mild",
+   "es": "Afable"
+  },
+  "plus": "sp_attack",
+  "minus": "defense"
+ },
+ {
+  "name": "Quiet",
+  "names": {
+   "en": "Quiet",
+   "es": "Mansa"
+  },
+  "plus": "sp_attack",
+  "minus": "speed"
+ },
+ {
+  "name": "Bashful",
+  "names": {
+   "en": "Bashful",
+   "es": "Tímida"
+  },
+  "plus": null,
+  "minus": null
+ },
+ {
+  "name": "Rash",
+  "names": {
+   "en": "Rash",
+   "es": "Alocada"
+  },
+  "plus": "sp_attack",
+  "minus": "sp_defense"
+ },
+ {
+  "name": "Calm",
+  "names": {
+   "en": "Calm",
+   "es": "Serena"
+  },
+  "plus": "sp_defense",
+  "minus": "attack"
+ },
+ {
+  "name": "Gentle",
+  "names": {
+   "en": "Gentle",
+   "es": "Amable"
+  },
+  "plus": "sp_defense",
+  "minus": "defense"
+ },
+ {
+  "name": "Sassy",
+  "names": {
+   "en": "Sassy",
+   "es": "Grosera"
+  },
+  "plus": "sp_defense",
+  "minus": "speed"
+ },
+ {
+  "name": "Careful",
+  "names": {
+   "en": "Careful",
+   "es": "Cauta"
+  },
+  "plus": "sp_defense",
+  "minus": "sp_attack"
+ },
+ {
+  "name": "Quirky",
+  "names": {
+   "en": "Quirky",
+   "es": "Rara"
+  },
+  "plus": null,
+  "minus": null
+ }
+]
