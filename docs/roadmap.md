@@ -4,6 +4,7 @@
 
 ## Índice
 
+- [Estado y decisiones](#estado-y-decisiones)
 - [Estructura de proyecto](#estructura-de-proyecto)
 - [Detección de ventana y captura de región](#detección-de-ventana-y-captura-de-región)
 - [Preprocesamiento de imagen](#preprocesamiento-de-imagen)
@@ -13,6 +14,34 @@
 - [Interfaz de usuario](#interfaz-de-usuario)
 - [Empaquetado y distribución](#empaquetado-y-distribución)
 - [Recursos generales](#recursos-generales)
+
+---
+
+## Estado y decisiones
+
+Decisiones tomadas al empezar la implementación. Donde contradicen el texto de las secciones siguientes,
+mandan éstas.
+
+| Tema | Decisión |
+|---|---|
+| Estructura | Paquete importable `src/bcalc_ocr/` con `pyproject.toml` (Python ≥ 3.12); se mantienen las carpetas por fase. Tests en `tests/` con pytest. Código en inglés; comentarios, mensajes y documentación en español. |
+| Pantallas | Resumen del Pokémon y PC. Cliente en español o en inglés. |
+| Modo de juego | Se asume que PokeMMO está **a pantalla completa** mientras se toman datos: se captura el monitor completo y no hace falta conocer la ventana. |
+| Captura | Backends seleccionados según el sistema: `mss` (Windows y X11), `xdg-desktop-portal` (Wayland: GNOME, KDE, wlroots), `grim`, `spectacle` y `gnome-screenshot`. `bcalc-ocr diagnose` prueba todos en el equipo del usuario. |
+| Localización | Los paneles del juego se pueden mover, así que se localizan con **anclas visuales** (plantillas multiescala, una por idioma si hace falta). Los campos se definen relativos al panel en `data/regions.json`, no en porcentajes de la ventana. |
+| OCR | EasyOCR, en CPU por defecto o en GPU NVIDIA si PyTorch detecta CUDA. |
+| Campos | Especie, IVs, naturaleza, habilidad (y si es oculta), género, movimientos, shiny y alfa. No se leen nivel, EVs ni objeto equipado. |
+| Datos | `scripts/build_data.py` genera `data/*.json` desde PokeMMO-Tools/pokemmo-data. Los nombres en español de movimientos, habilidades y naturalezas salen de PokeAPI, porque el volcado no los incluye. Las dos fuentes están fijadas a un commit. |
+| Crianza | Motor **propio**, diseñado desde cero en Python, con cada regla documentada y probada. |
+| Git | Rama de trabajo y un pull request por fase. |
+
+**Fase 1 (hecha):** estructura, captura multiplataforma, diagnóstico, anclas y regiones, preprocesado, lector
+EasyOCR, validación y nombres aproximados, datos del juego y esquema.
+
+**Siguiente:**
+1. Calibrar las pantallas de Resumen y PC con capturas reales en español e inglés (plantillas y campos).
+2. Reconocer los iconos de género, shiny y alfa.
+3. Comprobar la precisión de EasyOCR con la fuente del juego y ajustar el preprocesado.
 
 ---
 
