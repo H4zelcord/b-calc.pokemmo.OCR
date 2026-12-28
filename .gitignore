@@ -1,0 +1,25 @@
+# Entornos y cachés de Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Empaquetado
+dist/
+build/
+*.spec
+
+# Volcados de datos en bruto (se regeneran con scripts/build_data.py)
+data-raw/
+
+# Capturas y salidas de depuración generadas por la herramienta
+captures/
+debug/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

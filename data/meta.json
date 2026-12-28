@@ -1,0 +1,32 @@
+{
+ "sources": {
+  "pokemmo-data": {
+   "repo": "https://github.com/PokeMMO-Tools/pokemmo-data",
+   "commit": "58b840b3014e2c2162c38c460cd4464589aa07af"
+  },
+  "pokeapi": {
+   "repo": "https://github.com/PokeAPI/pokeapi",
+   "commit": "acf7a9d3a061c6865648e8dc6ce970ae664962fc",
+   "used_for": "nombres en español de movimientos, habilidades y naturalezas"
+  }
+ },
+ "generated_at": "2026-12-28",
+ "counts": {
+  "monsters": 649,
+  "moves": 556,
+  "abilities": 169,
+  "natures": 25
+ },
+ "warnings": [
+  "movimiento 11: PokeMMO 'ViceGrip' ≠ PokeAPI 'Vise Grip' (se usa el id)",
+  "movimiento 136: PokeMMO 'Hi Jump Kick' ≠ PokeAPI 'High Jump Kick' (se usa el id)",
+  "movimiento 185: PokeMMO 'Faint Attack' ≠ PokeAPI 'Feint Attack' (se usa el id)",
+  "movimiento 258 'Snowscape': enlazado por nombre con PokeAPI 883",
+  "movimiento 265: PokeMMO 'SmellingSalt' ≠ PokeAPI 'Smelling Salts' (se usa el id)",
+  "habilidad 545 'Competitive': enlazado por nombre con PokeAPI 172",
+  "habilidad 546 'Snow Plow': sin nombre en español, se usa el inglés",
+  "habilidad 547 'Protean': enlazado por nombre con PokeAPI 168",
+  "habilidad 548 'Reactive Gas': sin nombre en español, se usa el inglés",
+  "habilidad 550 'Sharpness': enlazado por nombre con PokeAPI 292"
+ ]
+}

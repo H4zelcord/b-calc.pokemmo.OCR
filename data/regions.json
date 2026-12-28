@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "description": "Anclas y campos de cada pantalla de PokeMMO. Coordenadas en píxeles a escala 1.0, relativas al origen del panel. Cada plantilla indica su propia posición (offset) dentro del panel. Pendiente de calibrar con capturas reales a pantalla completa.",
+  "screens": {
+    "summary": {
+      "description": "Ventana de Resumen del Pokémon",
+      "anchor": {"threshold": 0.8, "templates": []},
+      "fields": {}
+    },
+    "pc": {
+      "description": "Panel de información del Pokémon seleccionado en el PC",
+      "anchor": {"threshold": 0.8, "templates": []},
+      "fields": {}
+    }
+  }
+}

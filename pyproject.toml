@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bcalc-ocr"
+version = "0.1.0"
+description = "Lector OCR de Pokémon de PokeMMO para la calculadora de crianza"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "mss>=9.0",
+    "rapidfuzz>=3.6",
+    # Portal de escritorio (Wayland) por D-Bus, en Python puro.
+    "jeepney>=0.8; sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+# EasyOCR arrastra PyTorch: instala antes la variante de torch adecuada (ver docs/setup_*.md).
+ocr = ["easyocr>=1.7.1"]
+ui = ["PyQt6>=6.6", "pynput>=1.7"]
+dev = ["pytest>=8.0", "jsonschema>=4.21", "ruff>=0.6"]
+
+[project.scripts]
+bcalc-ocr = "bcalc_ocr.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "display: necesita un servidor gráfico X11 (se omite si no hay DISPLAY)",
+    "easyocr: necesita EasyOCR y sus modelos instalados",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]

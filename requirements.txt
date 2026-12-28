@@ -1,0 +1,4 @@
+# Las dependencias se declaran en pyproject.toml. Este archivo instala el proyecto
+# en modo editable con todos los extras. Instala antes PyTorch (ver docs/setup_linux.md
+# o docs/setup_windows.md) para elegir la variante CPU o CUDA.
+-e .[ocr,ui,dev]
