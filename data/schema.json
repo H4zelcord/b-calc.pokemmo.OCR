@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/H4zelcord/b-calc.pokemmo.OCR/data/schema.json",
+  "title": "Pokémon leído por OCR",
+  "description": "Resultado de leer un Pokémon de la pantalla de Resumen o del PC. Un valor null significa 'desconocido': el campo no se pudo leer o validar y requiere corrección manual.",
+  "type": "object",
+  "required": ["species_id", "gender", "ivs", "nature", "ability_id", "hidden_ability", "moves", "shiny", "alpha", "source", "fields"],
+  "additionalProperties": false,
+  "properties": {
+    "species_id": {"type": ["integer", "null"], "minimum": 1, "maximum": 649, "description": "id de data/monsters.json"},
+    "gender": {"enum": ["male", "female", "genderless", null]},
+    "ivs": {
+      "type": "object",
+      "required": ["hp", "attack", "defense", "sp_attack", "sp_defense", "speed"],
+      "additionalProperties": false,
+      "properties": {
+        "hp": {"$ref": "#/$defs/iv"},
+        "attack": {"$ref": "#/$defs/iv"},
+        "defense": {"$ref": "#/$defs/iv"},
+        "sp_attack": {"$ref": "#/$defs/iv"},
+        "sp_defense": {"$ref": "#/$defs/iv"},
+        "speed": {"$ref": "#/$defs/iv"}
+      }
+    },
+    "nature": {"type": ["string", "null"], "description": "Nombre en inglés de data/natures.json"},
+    "ability_id": {"type": ["integer", "null"], "description": "id de data/abilities.json"},
+    "hidden_ability": {"type": ["boolean", "null"], "description": "Se deduce comparando ability_id con la habilidad oculta de la especie"},
+    "moves": {"type": "array", "maxItems": 4, "items": {"type": ["integer", "null"]}, "description": "ids de data/moves.json"},
+    "shiny": {"type": ["boolean", "null"]},
+    "alpha": {"type": ["boolean", "null"]},
+    "source": {
+      "type": "object",
+      "required": ["screen", "language", "captured_at"],
+      "additionalProperties": false,
+      "properties": {
+        "screen": {"enum": ["summary", "pc"]},
+        "language": {"enum": ["es", "en", null], "description": "Idioma del cliente detectado por la plantilla del ancla"},
+        "captured_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "fields": {
+      "type": "object",
+      "description": "Lectura en bruto de cada región, para verificar y corregir a mano",
+      "additionalProperties": {"$ref": "#/$defs/fieldReading"}
+    }
+  },
+  "$defs": {
+    "iv": {"type": ["integer", "null"], "minimum": 0, "maximum": 31},
+    "fieldReading": {
+      "type": "object",
+      "required": ["raw", "confidence", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "status": {"enum": ["ok", "low_confidence", "invalid", "unknown", "corrected"]}
+      }
+    }
+  }
+}
